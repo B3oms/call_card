@@ -20,13 +20,11 @@ class MyApp extends StatelessWidget {
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
-
-  // COLORS
+  
   static const Color oliveGreen = Color(0xFF6B8E23);
   static const Color lightGreen = Color(0xFFE8F5E9);
   static const Color flowerPink = Color(0xFFF8BBD0);
 
-  // LINKS
   final String email = 'mailto:icyjemt@gmail.com';
   final String github = 'https://github.com/B3oms';
   final String imageLink = 'https://www.instagram.com/iceegemm/';
@@ -44,24 +42,20 @@ class ProfilePage extends StatelessWidget {
       backgroundColor: lightGreen,
       body: Stack(
         children: [
-          /// Background with floating flower droplets
           CustomPaint(
             size: Size.infinite,
             painter: FlowerDropletBackgroundPainter(),
           ),
 
-          /// Main content
           Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                /// CLICKABLE IMAGE WITH SHADOW + GLOW
                 GestureDetector(
                   onTap: () => _launch(imageLink),
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      // Soft glow behind the image
                       Container(
                         width: 160,
                         height: 160,
@@ -77,8 +71,6 @@ class ProfilePage extends StatelessWidget {
                           ),
                         ),
                       ),
-
-                      // Profile image with shadow
                       Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
@@ -106,7 +98,6 @@ class ProfilePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
 
-                /// NAME
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -126,9 +117,8 @@ class ProfilePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
 
-                /// ROLE
                 const Text(
-                  'SOFTWARE DEVELOPER / UI UX DESIGNER',
+                  'BSIT STUDENT / ANAK NG NANAY KO',
                   style: TextStyle(
                     color: Colors.black54,
                     fontSize: 12,
@@ -137,7 +127,6 @@ class ProfilePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 25),
 
-                /// EMAIL BUTTON
                 GestureDetector(
                   onTap: () => _launch(email),
                   child: _InfoBox(
@@ -147,7 +136,6 @@ class ProfilePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
 
-                /// GITHUB BUTTON
                 GestureDetector(
                   onTap: () => _launch(github),
                   child: _InfoBox(
@@ -164,7 +152,6 @@ class ProfilePage extends StatelessWidget {
   }
 }
 
-/// REUSABLE INFO BOX
 class _InfoBox extends StatelessWidget {
   final String text;
   final Color borderColor;
@@ -195,8 +182,6 @@ class _InfoBox extends StatelessWidget {
     );
   }
 }
-
-/// BACKGROUND WITH FLOWER DROPLETS
 class FlowerDropletBackgroundPainter extends CustomPainter {
   final Random random = Random();
 
